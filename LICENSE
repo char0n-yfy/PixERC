@@ -1,0 +1,68 @@
+PixERC Non-Commercial Research and Evaluation License
+Version 1.0
+
+1. Scope
+
+This license applies to the PixERC training and inference code and the
+PixERC Sem+Edge model weights distributed by the PixERC rights holders.
+These are the Licensed Materials. The Licensor is the rights holder, or
+authorized representative, offering the Licensed Materials under these
+terms. Third-party components remain subject to their own terms.
+
+2. Grant
+
+Subject to this license, the Licensor grants you a worldwide, royalty-free,
+nonexclusive, nontransferable, and nonsublicensable license to obtain,
+reproduce, run, modify, and fine-tune the Licensed Materials for
+non-commercial research and evaluation. Permitted purposes include
+reproducing published experiments, conducting academic research, and
+evaluating image watermark robustness. You may keep the copies and
+modifications needed within your research team for these purposes.
+
+For image-based evaluation, use images and benchmarks that you have the
+right or permission to use for the evaluation.
+
+3. Commercial use
+
+The license does not authorize use for commercial advantage or compensation.
+This includes commercial research and development or product testing,
+product or service integration, production deployment, and paid services.
+Such use requires separate written permission from the Licensor.
+
+4. Redistribution
+
+Redistributing, publicly hosting, mirroring, or sublicensing any of the
+Licensed Materials or modified versions, including fine-tuned checkpoints,
+requires separate written permission from the Licensor. This also applies
+to distributing a reproduction artifact containing those files. You may
+direct others to the official repositories. Rights that the hosting
+platform's terms grant within its service, such as GitHub's built-in
+forking, are governed by those terms.
+
+You may publish papers, experimental findings, evaluation reports, and
+reproduction instructions under this license. This permission does not
+cover distributing the Licensed Materials or modified versions as part of
+those publications or accompanying artifacts. Rights in any image or
+other third-party content included in the publication must be obtained
+separately.
+
+5. Attribution
+
+Retain existing copyright and license notices in your copies of the Licensed
+Materials. When publishing research that uses PixERC, cite the PixERC paper
+using the citation in the official repository.
+
+6. Reservation of rights and termination
+
+The Licensor reserves all rights not expressly granted in this license.
+This license does not limit rights or exceptions available under applicable
+law. If you violate these terms, the permissions granted under this license
+terminate and you must cease use of the Licensed Materials under this
+license.
+
+7. Warranty and liability
+
+To the extent permitted by applicable law, the Licensed Materials are
+provided as is, without warranties of any kind. To the extent permitted by
+applicable law, the Licensor is not liable for damages arising from the
+Licensed Materials or their use.
