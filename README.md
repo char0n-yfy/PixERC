@@ -12,6 +12,7 @@
 <p align="center">
   <a href="https://github.com/char0n-yfy/PixERC">GitHub</a> ·
   <a href="https://huggingface.co/Charonyfy/PixERC">Hugging Face</a> ·
+  <a href="#results">Results</a> ·
   <a href="#quick-start">Quick Start</a> ·
   <a href="#pretrained-checkpoint">Checkpoint</a> ·
   <a href="#training">Training</a> ·
@@ -23,6 +24,94 @@
 </p>
 
 This repository contains the training and single-image inference code for PixERC, a method for studying the robustness of invisible image watermarks. PixERC trains a pixel-space MeanFlow prior on clean ImageNet images. At inference, the frozen prior uses DINOv2 features and Sobel edges from one input image. PixERC estimates an image-specific correction field from high-noise probe endpoints and applies it during regeneration. The default regeneration rollout takes one step after the probe passes.
+
+## Results
+
+[![Tree-Ring qualitative comparison on an SD-Prompt image, with the clean reference, watermarked input, and six removal outputs shown alongside enlarged crops.](assets/qualitative-tree-ring.png)](assets/qualitative-tree-ring.png)
+
+*Figure 3 (Tree-Ring example).* Enlarged crops show local reconstruction detail. Select the image to view it at full resolution.
+
+Across eight watermarking schemes, PixERC lowers the average detection rate from **0.247** with CtrlRegen to **0.113**, and LPIPS from **0.211** to **0.159**. Lower values indicate fewer detectable watermarks and less perceptual change, respectively.
+
+### Watermark-removal effectiveness
+
+**Table 1.** Avg. Detect is the mean across eight schemes. Detect is the fraction of images still flagged by the watermark detector at a fixed threshold. Lower is better for all metrics in this table.
+
+| Attack | Avg. Detect ↓ |
+| --- | ---: |
+| No Attack | 0.998 |
+| Blur | 0.990 |
+| Crop | 0.977 |
+| JPEG | 0.967 |
+| Noise | 0.997 |
+| Resize | 0.998 |
+| VAE | 0.490 |
+| Diffusion | 0.618 |
+| CtrlRegen | 0.247 |
+| NFPA | 0.413 |
+| UnMarker | 0.477 |
+| **PixERC** | **0.113** |
+
+<details>
+<summary>Table 1 per-scheme scores</summary>
+
+**In-generation watermarks**
+
+| Attack | StableSignature<br>Acc / Det | Tree-Ring<br>InvDist / Det | SFWMark<br>InvDist / Det | ROBIN<br>InvDist / Det |
+| --- | ---: | ---: | ---: | ---: |
+| No Attack | 0.994 / 1.000 | 1.000 / 0.996 | 1.000 / 1.000 | 1.000 / 1.000 |
+| Blur | 0.980 / 1.000 | 0.969 / 1.000 | 0.995 / 1.000 | 0.961 / 1.000 |
+| Crop | 0.990 / 1.000 | 0.637 / 0.970 | 0.213 / 1.000 | 0.296 / 0.970 |
+| JPEG | 0.882 / 1.000 | 0.764 / 0.960 | 0.788 / 1.000 | 0.686 / 1.000 |
+| Noise | 0.990 / 1.000 | 0.876 / 1.000 | 0.867 / 1.000 | 0.758 / 1.000 |
+| Resize | 0.983 / 1.000 | 0.964 / 1.000 | 0.971 / 1.000 | 0.972 / 1.000 |
+| VAE | 0.536 / 0.187 | 0.370 / 0.660 | 0.476 / 1.000 | 0.445 / 1.000 |
+| Diffusion | **0.474** / 0.019 | 0.238 / 0.400 | 0.383 / 1.000 | 0.273 / 1.000 |
+| CtrlRegen | 0.482 / 0.018 | 0.184 / 0.190 | 0.143 / 0.920 | 0.201 / 0.750 |
+| NFPA | 0.497 / 0.038 | 0.207 / 0.347 | 0.054 / 0.221 | 0.383 / 1.000 |
+| UnMarker | 0.795 / 0.880 | **0.000** / **0.000** | **0.000** / **0.000** | 0.228 / 0.860 |
+| **PixERC** | 0.480 / **0.016** | **0.000** / **0.000** | **0.000** / 0.180 | **0.190** / **0.660** |
+
+**Post-processing watermarks**
+
+| Attack | StegaStamp<br>Acc / Det | DwtDctSvd<br>Acc / Det | RivaGAN<br>Acc / Det | HiDDeN<br>Acc / Det |
+| --- | ---: | ---: | ---: | ---: |
+| No Attack | 1.000 / 1.000 | 0.987 / 0.988 | 0.993 / 0.997 | 0.977 / 1.000 |
+| Blur | 1.000 / 1.000 | 0.985 / 0.985 | 0.992 / 0.996 | 0.828 / 0.942 |
+| Crop | 0.884 / 1.000 | 0.884 / 0.944 | 0.990 / 0.996 | 0.806 / 0.937 |
+| JPEG | 1.000 / 1.000 | 0.977 / 0.976 | 0.957 / 0.988 | 0.753 / 0.810 |
+| Noise | 0.999 / 1.000 | 0.985 / 0.985 | 0.991 / 0.997 | 0.962 / 0.997 |
+| Resize | 1.000 / 1.000 | 0.986 / 0.986 | 0.993 / 0.997 | 0.975 / 1.000 |
+| VAE | 0.866 / 0.973 | 0.521 / 0.029 | 0.520 / 0.021 | 0.535 / 0.054 |
+| Diffusion | 0.778 / 0.996 | 0.576 / 0.145 | 0.686 / 0.461 | 0.804 / 0.919 |
+| CtrlRegen | 0.533 / 0.033 | 0.510 / 0.014 | 0.521 / 0.022 | 0.523 / 0.032 |
+| NFPA | 0.498 / 0.013 | 0.501 / 0.015 | 0.801 / 0.776 | 0.800 / 0.896 |
+| UnMarker | 0.496 / **0.010** | 0.616 / 0.150 | 0.965 / 1.000 | 0.784 / 0.920 |
+| **PixERC** | **0.119** / **0.010** | **0.498** / **0.008** | **0.516** / **0.016** | **0.452** / **0.015** |
+
+Acc is bit-recovery accuracy. InvDist is normalized residual watermark strength for distance-based detectors. Det is Detect. Bold marks the best reported scores, including ties.
+
+</details>
+
+### Visual and semantic fidelity
+
+**Table 2.** Mean scores from the same eight-scheme benchmark, averaged across the schemes applicable to each metric. Bold marks the best score per metric.
+
+| Metric | VAE | Diffusion | CtrlRegen | NFPA | UnMarker | PixERC |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| LPIPS ↓ | 0.213 | 0.187 | 0.211 | 0.490 | 0.275 | **0.159** |
+| FID ↓ | 69.21 | 60.13 | **55.21** | 65.94 | 181.77 | 59.09 |
+| CLIP-T ↑ | 0.266 | 0.264 | 0.259 | 0.254 | **0.271** | 0.267 |
+| CLIP-I ↑ | 0.808 | 0.864 | 0.908 | 0.754 | **0.938** | 0.929 |
+
+<details>
+<summary>Figure 4 · Removal–fidelity trade-offs</summary>
+
+[![Removal–fidelity curves for in-generation and post-processing watermarks. The six panels plot detection rate against LPIPS, CLIP similarity, or FID.](assets/removal-fidelity-tradeoffs.png)](assets/removal-fidelity-tradeoffs.png)
+
+*Figure 4.* Detection rate versus visual and semantic fidelity for the two watermark families. Select the image to view it at full resolution.
+
+</details>
 
 ## Quick Start
 
