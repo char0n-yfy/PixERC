@@ -37,20 +37,9 @@ Across eight watermarking schemes, PixERC lowers the average detection rate from
 
 **Table 1.** Avg. Detect is the mean across eight schemes. Detect is the fraction of images still flagged by the watermark detector at a fixed threshold. Lower is better for all metrics in this table.
 
-| Attack | Avg. Detect ↓ |
-| --- | ---: |
-| No Attack | 0.998 |
-| Blur | 0.990 |
-| Crop | 0.977 |
-| JPEG | 0.967 |
-| Noise | 0.997 |
-| Resize | 0.998 |
-| VAE | 0.490 |
-| Diffusion | 0.618 |
-| CtrlRegen | 0.247 |
-| NFPA | 0.413 |
-| UnMarker | 0.477 |
-| **PixERC** | **0.113** |
+| Attack | No Attack | Blur | Crop | JPEG | Noise | Resize | VAE | Diffusion | CtrlRegen | NFPA | UnMarker | **PixERC** |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Avg. Detect ↓ | 0.998 | 0.990 | 0.977 | 0.967 | 0.997 | 0.998 | 0.490 | 0.618 | 0.247 | 0.413 | 0.477 | **0.113** |
 
 <details>
 <summary>Table 1 per-scheme scores</summary>
