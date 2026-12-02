@@ -1,7 +1,5 @@
-<h1 align="center">PixERC</h1>
-
 <p align="center">
-  <strong>Pixel-Space Endpoint-Response Correction for Black-Box Image Watermark Removal</strong><br>
+  <strong>PixERC: Pixel-Space Endpoint-Response Correction for Black-Box Image Watermark Removal</strong><br>
   Accepted at AAAI 2027
 </p>
 
