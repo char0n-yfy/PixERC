@@ -1,7 +1,6 @@
-<p align="center">
-  <strong>PixERC: Pixel-Space Endpoint-Response Correction for Black-Box Image Watermark Removal</strong><br>
-  Accepted at AAAI 2027
-</p>
+<h1 align="center">PixERC: Pixel-Space Endpoint-Response Correction for Black-Box Image Watermark Removal</h1>
+
+<p align="center">Accepted at AAAI 2027</p>
 
 <p align="center">
   Yanchun Peng<sup>1</sup>, Chongjun Xia<sup>2</sup>, Hai Xue<sup>1</sup>, Na Wang<sup>1</sup>, Heng Yao<sup>1</sup>, Chuan Qin<sup>1,†</sup><br>
