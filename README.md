@@ -27,9 +27,9 @@ This repository contains the training and single-image inference code for PixERC
 
 ## Results
 
-[![Tree-Ring qualitative comparison on an SD-Prompt image, with the clean reference, watermarked input, and six removal outputs shown alongside enlarged crops.](assets/qualitative-tree-ring.png)](assets/qualitative-tree-ring.png)
+[![Qualitative comparison of Tree-Ring on an SD-Prompt image and RivaGAN on an ImageNet image. Each row shows the clean reference, watermarked input, and six removal outputs with enlarged crops.](assets/qualitative-results.png)](assets/qualitative-results.png)
 
-*Figure 3 (Tree-Ring example).* Enlarged crops show local reconstruction detail. Select the image to view it at full resolution.
+*Figure 3. Qualitative comparison on Tree-Ring with SD-Prompt and RivaGAN with ImageNet.* Enlarged crops show local reconstruction detail. Select the image to view it at full resolution.
 
 Across eight watermarking schemes, PixERC lowers the average detection rate from **0.247** with CtrlRegen to **0.113**, and LPIPS from **0.211** to **0.159**. Lower values indicate fewer detectable watermarks and less perceptual change, respectively.
 
