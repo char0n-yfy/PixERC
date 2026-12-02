@@ -1,0 +1,104 @@
+# PixERC Sem+Edge training and inference configuration.
+dataset:
+  root: data/imagenet
+  image_size: 512
+  train_split: train
+  val_split: val
+  num_workers: 8
+  prefetch_factor: 4
+  pin_memory: true
+  persistent_workers: true
+  use_flip: false
+  augment_train: false
+semantic:
+  use_offline_cache: false
+  cache_root: ''
+  mode: dino
+  dino_model_name: facebook/dinov2-base
+  dino_use_dense: true
+  dino_image_size: 512
+  dino_feature_dim: 768
+  num_dino_tokens: 4
+  strict: true
+spatial:
+  enable_edge: true
+  edge_blur_sigma: 0.0
+  edge_threshold: 0.0
+  edge_channels: 64
+model:
+  input_size: 512
+  patch_size: 16
+  in_channels: 3
+  hidden_size: 1536
+  pixel_dim: 16
+  patch_depth: 14
+  pixel_depth: 2
+  pixel_head_depth: 1
+  num_heads: 24
+  pixel_num_heads: 24
+  mlp_ratio: 4.0
+  sem_in_dim: 768
+  sem_num_tokens: 128
+  sem_pool_num_heads: 12
+  use_qknorm: true
+  use_swiglu: true
+  use_rope: true
+  use_rmsnorm: true
+  use_checkpoint: false
+  null_token_learnable: true
+training:
+  seed: 42
+  num_epochs: 7
+  batch_size: 32
+  gradient_accumulation_steps: 1
+  log_per_step: 100
+  learning_rate: 1e-4
+  weight_decay: 0.0
+  grad_clip: 0.5
+  use_amp: true
+  amp_dtype: bf16
+  class_dropout_prob: 0.1
+  noise_scale: 2.0
+  t_eps: 0.025
+  jvp_tangent_mode: vcond_subbatch
+  use_func_jvp: true
+  jvp_attention_backend: jvp_flash_attention
+  jvp_microbatch_size: 16
+time_sampling:
+  data_proportion: 0.5
+  P_mean: 0.0
+  P_std: 0.8
+  tr_uniform: true
+  tr_uniform_prob: 0.1
+loss:
+  norm_p: 0.5
+  norm_eps: 0.001
+  perceptual_max_t: 0.6
+  lpips_weight: 0.4
+  convnext_weight: 0.1
+  enable_lpips: true
+  enable_convnext: true
+  convnext_model_name: facebook/convnextv2-base-22k-224
+logging:
+  tb: true
+  tb_flush_every: 100
+diagnostics:
+  cfg_probe_interval: 0
+  cfg_probe_batch_size: 0
+checkpoint:
+  save_interval: 100000
+  save_per_epoch: true
+  keep_last_k: 0
+ddp:
+  backend: nccl
+  find_unused_parameters: false
+resume:
+  enabled: false
+  checkpoint: ''
+  workdir: ''
+  strict_model: true
+  optimizer: true
+  scaler: true
+  rng_state: true
+  override_lr_from_config: false
+  override_weight_decay_from_config: false

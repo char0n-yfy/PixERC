@@ -1,0 +1,15 @@
+{
+  "name": "PixERC Sem+Edge",
+  "file": "pixerc-sem-edge-epoch7.pt",
+  "url": null,
+  "size_bytes": 5831477606,
+  "sha256": "e07d9468c6ad30cbe19badf6f1fd018e894b241af170d9ddc4b6f5fb641ba718",
+  "epoch": 7,
+  "training_step": 280252,
+  "config": "configs/sem_edge.yaml",
+  "conditioning_encoder": {
+    "model_id": "facebook/dinov2-base",
+    "file": "model.safetensors",
+    "sha256": "d73036b56966966d07975d696bde331762f37297e2f095de8cea0040c3aa0841"
+  }
+}

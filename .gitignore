@@ -1,0 +1,17 @@
+.DS_Store
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+*.egg-info/
+build/
+dist/
+data/
+output/
+runs/
+weights/*
+!weights/manifest.json
+*.pt
+*.pth
+*.ckpt
+*.safetensors

@@ -1,0 +1,34 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pixerc"
+version = "0.1.0"
+description = "Training and single-image inference for PixERC"
+readme = "README.md"
+requires-python = ">=3.10,<3.13"
+dependencies = [
+    "torch>=2.6,<2.9",
+    "transformers==4.40.1",
+    "einops>=0.8,<0.9",
+    "numpy>=1.26,<2",
+    "Pillow>=10",
+    "PyYAML>=6,<7",
+]
+
+[project.optional-dependencies]
+train = [
+    "torchvision>=0.21,<0.24",
+    "lpips==0.1.4",
+    "tensorboard>=2.19,<3",
+    "jvp-flash-attention==0.14.0; sys_platform == 'linux'",
+]
+
+[project.scripts]
+pixerc-infer = "pixerc.infer:main"
+pixerc-train = "pixerc.main:main"
+
+[tool.setuptools.packages.find]
+include = ["pixerc", "pixerc.*"]
+namespaces = false
