@@ -11,9 +11,9 @@
 <p align="center">
   <a href="https://github.com/char0n-yfy/PixERC">GitHub</a> ·
   <a href="https://huggingface.co/Charonyfy/PixERC">Hugging Face</a> ·
-  <a href="#results">Results</a> ·
   <a href="#quick-start">Quick Start</a> ·
   <a href="#pretrained-checkpoint">Checkpoint</a> ·
+  <a href="#results">Results</a> ·
   <a href="#training">Training</a> ·
   <a href="#citation">Citation</a>
 </p>
@@ -23,6 +23,55 @@
 </p>
 
 This repository contains the training and single-image inference code for PixERC, a method for studying the robustness of invisible image watermarks. PixERC trains a pixel-space MeanFlow prior on clean ImageNet images. At inference, the frozen prior uses DINOv2 features and Sobel edges from one input image. PixERC estimates an image-specific correction field from high-noise probe endpoints and applies it during regeneration. The default regeneration rollout takes one step after the probe passes.
+
+## Quick Start
+
+### Install
+
+Use Python 3.10–3.12. For GPU inference, install the PyTorch build compatible with your CUDA environment.
+
+```bash
+git clone https://github.com/char0n-yfy/PixERC.git
+cd PixERC
+python -m pip install -e .
+```
+
+### Pretrained checkpoint
+
+| Checkpoint | Resolution | Training step | Size | Download |
+| --- | --- | ---: | ---: | --- |
+| PixERC Sem+Edge, epoch 7 | 512 × 512 | 280,252 | 5.83 GB | [Hugging Face](https://huggingface.co/Charonyfy/PixERC/resolve/weights-v1/weights/pixerc-sem-edge-epoch7.pt?download=true) |
+
+Save the checkpoint as `weights/pixerc-sem-edge-epoch7.pt`. The download uses the `weights-v1` release tag. The [checkpoint manifest](weights/manifest.json) records the SHA-256 and expected file size.
+
+<details>
+<summary>Download with the Hugging Face CLI</summary>
+
+With [uv](https://docs.astral.sh/uv/) installed, run these commands from the repository root.
+
+```bash
+uvx --from huggingface-hub hf download Charonyfy/PixERC weights/pixerc-sem-edge-epoch7.pt \
+  --revision weights-v1 \
+  --local-dir .
+```
+
+</details>
+
+### Run inference
+
+Replace `input.png` with your input image path.
+
+```bash
+pixerc-infer \
+  --config configs/sem_edge.yaml \
+  --checkpoint weights/pixerc-sem-edge-epoch7.pt \
+  --input input.png \
+  --output output/result.png
+```
+
+The CLI center-crops and resizes the input to 512 × 512. It selects CUDA, MPS, or CPU in that order. It loads [DINOv2-Base](https://huggingface.co/facebook/dinov2-base) on first use. For offline inference, pass `--dino /path/to/dinov2-base` with a local snapshot.
+
+The example uses `--start-time 0.7 --steps 1 --strength 1.0 --seed 42`. The paper uses experiment-specific rollout settings and derives seeds from per-image dataset identifiers.
 
 ## Results
 
@@ -100,55 +149,6 @@ Acc is bit-recovery accuracy. InvDist is normalized residual watermark strength 
 *Figure 4.* Detection rate versus visual and semantic fidelity for the two watermark families. Select the image to view it at full resolution.
 
 </details>
-
-## Quick Start
-
-### Install
-
-Use Python 3.10–3.12. For GPU inference, install the PyTorch build compatible with your CUDA environment.
-
-```bash
-git clone https://github.com/char0n-yfy/PixERC.git
-cd PixERC
-python -m pip install -e .
-```
-
-### Pretrained checkpoint
-
-| Checkpoint | Resolution | Training step | Size | Download |
-| --- | --- | ---: | ---: | --- |
-| PixERC Sem+Edge, epoch 7 | 512 × 512 | 280,252 | 5.83 GB | [Hugging Face](https://huggingface.co/Charonyfy/PixERC/resolve/weights-v1/weights/pixerc-sem-edge-epoch7.pt?download=true) |
-
-Save the checkpoint as `weights/pixerc-sem-edge-epoch7.pt`. The download uses the `weights-v1` release tag. The [checkpoint manifest](weights/manifest.json) records the SHA-256 and expected file size.
-
-<details>
-<summary>Download with the Hugging Face CLI</summary>
-
-With [uv](https://docs.astral.sh/uv/) installed, run these commands from the repository root.
-
-```bash
-uvx --from huggingface-hub hf download Charonyfy/PixERC weights/pixerc-sem-edge-epoch7.pt \
-  --revision weights-v1 \
-  --local-dir .
-```
-
-</details>
-
-### Run inference
-
-Replace `input.png` with your input image path.
-
-```bash
-pixerc-infer \
-  --config configs/sem_edge.yaml \
-  --checkpoint weights/pixerc-sem-edge-epoch7.pt \
-  --input input.png \
-  --output output/result.png
-```
-
-The CLI center-crops and resizes the input to 512 × 512. It selects CUDA, MPS, or CPU in that order. It loads [DINOv2-Base](https://huggingface.co/facebook/dinov2-base) on first use. For offline inference, pass `--dino /path/to/dinov2-base` with a local snapshot.
-
-The example uses `--start-time 0.7 --steps 1 --strength 1.0 --seed 42`. The paper uses experiment-specific rollout settings and derives seeds from per-image dataset identifiers.
 
 ## Training
 
